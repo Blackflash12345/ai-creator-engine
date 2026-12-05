@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>AI Creator Engine</title>
+<style>
+:root{--bg:#101114;--panel:#1b1d22;--panel2:#23252b;--gold:#ffc21c;--muted:#a9abb3;--line:#34363d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f6;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 22px;background:linear-gradient(145deg,#191a1f,#101114);border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:800}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.brand h1{font-size:20px;margin:0}.hero h2{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:25px 0 8px}.hero p{color:var(--muted);margin:0}
+main{padding:22px 16px 48px}.section-title{font-size:18px;margin:0 0 12px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.tool{background:var(--panel);border:1px solid var(--line);color:#fff;text-align:left;padding:14px;border-radius:14px;min-height:78px;cursor:pointer;font:inherit}
+.tool span{display:block;color:var(--gold);font-size:12px;font-weight:800;margin-bottom:4px}.tool strong{font-size:14px}.tool.active{border-color:var(--gold);background:#28251a}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{margin:0 0 4px;font-size:21px}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,textarea,select{width:100%;background:#111216;color:#fff;border:1px solid #41434b;border-radius:10px;padding:12px;font:inherit;font-size:15px;outline:none}
+textarea{min-height:78px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.primary,button.secondary{border:0;border-radius:11px;padding:13px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.primary{background:var(--gold);color:#171717;width:100%;margin-top:18px}.secondary{background:var(--panel2);color:#fff;border:1px solid var(--line)!important}
+.output{margin-top:18px;display:none}.output pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111216;border:1px solid var(--line);padding:14px;border-radius:12px;color:#f2f2f2;font:14px/1.6 system-ui}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(min-width:650px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:30px}.panel{padding:24px}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}.tools{gap:8px}.tool{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">ACE</div><div><div class="kicker">PROMPT WORKSPACE</div><h1>AI Creator Engine</h1></div></div>
+ <div class="hero"><h2>Create smarter.<br><span style="color:var(--gold)">Create better.</span></h2><p>Generator prompt untuk gambar, video, karakter, dan storytelling AI.</p></div>
+</div></header>
+<main class="wrap">
+ <h2 class="section-title">Pilih generator</h2>
+ <div class="tools" id="tools"></div>
+ <section class="panel">
+  <h3 id="formTitle">Image Prompt Generator</h3>
+  <p class="hint" id="formHint">Isi detail ide kamu, lalu buat prompt siap salin.</p>
+  <div id="fields"></div>
+  <button class="primary" id="generate">✦ Generate Prompt</button>
+  <div class="output" id="output">
+   <label>Hasil prompt</label><pre id="result"></pre>
+   <div class="actions"><button class="secondary" id="copy">Salin prompt</button><button class="secondary" id="reset">Reset</button></div>
+  </div>
+ </section>
+</main>
+<footer>AI Creator Engine · Starter Version 1.0 · Dibuat untuk membantu workflow kreator AI</footer>
+<script>
+const configs=[
+ {id:"image",name:"Image Prompt Generator",desc:"Susun prompt gambar dengan detail visual yang terarah.",fields:[["subject","Objek atau adegan","Contoh: burung eksotis bertengger di dahan hutan"],["style","Gaya visual","Ultra realistic, 3D cinematic, watercolor..."],["lighting","Pencahayaan","Contoh: soft morning light"],["composition","Komposisi kamera","Contoh: wide shot, eye-level"],["ratio","Rasio gambar","9:16"]],make:v=>`Create an image of ${v.subject}. Visual style: ${v.style}. Lighting: ${v.lighting}. Camera and composition: ${v.composition}. Aspect ratio: ${v.ratio}. Highly detailed, coherent composition, natural colors, clean image, no text, no watermark.`},
+ {id:"video",name:"Video Animation Generator",desc:"Buat instruksi gerakan video yang lebih rapi dan konsisten.",fields:[["subject","Subjek atau karakter","Contoh: dua burung di dahan"],["action","Gerakan utama","Contoh: burung menoleh lalu mengepakkan sayap"],["camera","Gerakan kamera","Contoh: slow cinematic push-in"],["style","Gaya visual","Realistic cinematic"],["duration","Durasi","6 seconds"],["ratio","Rasio video","9:16"]],make:v=>`Animate ${v.subject}. Main action: ${v.action}. Camera movement: ${v.camera}. Visual style: ${v.style}. Duration: ${v.duration}. Aspect ratio: ${v.ratio}. Preserve the original subject identity, shape, colors and proportions throughout the clip. Use smooth, physically plausible motion. Keep the background stable. No morphing, no extra limbs, no sudden camera cuts, no text, no watermark.`},
+ {id:"character",name:"3D Character Generator",desc:"Rancang karakter 3D dengan ciri yang jelas.",fields:[["identity","Nama dan jenis karakter","Contoh: NIX, peri ngengat mekanik"],["appearance","Ciri fisik dan pakaian","Jelaskan warna, bentuk, aksesori"],["personality","Kepribadian","Contoh: penasaran, berani, ramah"],["style","Gaya render","High quality 3D animated film"],["background","Latar","Plain white studio background"]],make:v=>`Design an original 3D character named/described as ${v.identity}. Appearance: ${v.appearance}. Personality: ${v.personality}. Render style: ${v.style}. Background: ${v.background}. Show the full character clearly. Keep anatomy coherent and details readable. Do not add text or watermark.`},
+ {id:"consistency",name:"Character Consistency",desc:"Buat instruksi pengunci identitas karakter untuk banyak adegan.",fields:[["character","Deskripsi karakter tetap","Tuliskan seluruh ciri karakter secara spesifik"],["scene","Adegan saat ini","Contoh: berjalan di koridor sekolah"],["action","Aksi karakter","Contoh: berjalan sambil membawa buku"],["camera","Kamera","Medium shot, eye-level"],["ratio","Rasio","9:16"]],make:v=>`CHARACTER IDENTITY LOCK: ${v.character}. This exact same character must appear in the scene. SCENE: ${v.scene}. ACTION: ${v.action}. CAMERA: ${v.camera}. Aspect ratio: ${v.ratio}. Preserve the exact face, body proportions, colors, clothing, accessories and distinctive features. Do not redesign, replace, age, deform or transform the character. Only change pose, expression and action as required by the scene.`},
+ {id:"storyboard",name:"Storyboard Generator",desc:"Buat konsep adegan yang siap dikembangkan menjadi video.",fields:[["idea","Ide cerita","Contoh: petualangan kecil di sekolah"],["genre","Genre","Comedy, documentary, adventure..."],["scenes","Jumlah adegan","8 scenes"],["duration","Durasi tiap adegan","6 seconds"],["ratio","Rasio","9:16"]],make:v=>`Create a clear video storyboard based on: ${v.idea}. Genre: ${v.genre}. Structure: ${v.scenes}, each scene ${v.duration}. Aspect ratio: ${v.ratio}. For every scene provide: scene number, visual description, character action, camera framing/movement, lighting, and continuity notes. Keep events logical and easy to animate. Avoid unnecessary action and preserve character identity between scenes.`},
+ {id:"story",name:"Drama Storytelling Generator",desc:"Kembangkan ide menjadi cerita dan narasi video.",fields:[["topic","Topik cerita","Masukkan tema utama"],["audience","Target penonton","Contoh: penonton umum"],["tone","Nuansa","Inspiratif, lucu, misterius..."],["duration","Durasi narasi","30 seconds"],["ending","Jenis penutup","Contoh: kesimpulan yang berkesan"]],make:v=>`Write an original short-form story about ${v.topic}. Target audience: ${v.audience}. Tone: ${v.tone}. Target narration duration: ${v.duration}. Ending: ${v.ending}. Use simple, natural language, a strong opening, a clear progression, and a memorable ending. Keep the narration suitable for voice-over. Do not include copyrighted quotes.`},
+ {id:"talking",name:"Talking Head Generator",desc:"Susun prompt video presenter yang berbicara dengan natural.",fields:[["speaker","Deskripsi pembicara","Contoh: presenter muda memakai kemeja biru"],["script","Naskah yang diucapkan","Tempel teks dialog/narasi"],["voice","Gaya penyampaian","Ramah, jelas, informatif"],["camera","Kamera","Medium close-up, eye-level"],["background","Latar","Studio sederhana"]],make:v=>`Create a talking-head video featuring ${v.speaker}. Spoken script: "${v.script}". Delivery: ${v.voice}. Camera: ${v.camera}. Background: ${v.background}. Natural facial expressions, accurate lip synchronization to the supplied script, subtle head movement, steady framing, consistent appearance, realistic lighting. Do not add extra dialogue, captions, logos or watermark.`}
+];
+let active=configs[0];
+const tools=document.getElementById("tools"),fields=document.getElementById("fields");
+function renderTools(){tools.innerHTML="";configs.forEach((c,i)=>{const b=document.createElement("button");b.className="tool"+(c.id===active.id?" active":"");b.innerHTML=`<span>GENERATOR ${String(i+1).padStart(2,"0")}</span><strong>${c.name}</strong>`;b.onclick=()=>{active=c;renderTools();renderForm()};tools.appendChild(b)})}
+function renderForm(){document.getElementById("formTitle").textContent=active.name;document.getElementById("formHint").textContent=active.desc;fields.innerHTML="";
+ active.fields.forEach(([id,label,placeholder])=>{const wrap=document.createElement("div");const lab=document.createElement("label");lab.textContent=label;let el;
+ if(id==="ratio"||id==="duration"&&active.id==="video"){el=document.createElement("input");el.placeholder=placeholder;el.value=placeholder}
+ else if(id==="script"||id==="appearance"||id==="character"||id==="idea"||id==="subject"||id==="action"){el=document.createElement("textarea");el.placeholder=placeholder}
+ else{el=document.createElement("input");el.placeholder=placeholder}
+ el.id="f_"+id;wrap.append(lab,el);fields.appendChild(wrap)});
+ document.getElementById("output").style.display="none"}
+document.getElementById("generate").onclick=()=>{const v={};active.fields.forEach(([id])=>v[id]=document.getElementById("f_"+id).value.trim()||document.getElementById("f_"+id).placeholder);document.getElementById("result").textContent=active.make(v);document.getElementById("output").style.display="block";document.getElementById("output").scrollIntoView({behavior:"smooth",block:"nearest"})};
+document.getElementById("copy").onclick=async()=>{const t=document.getElementById("result").textContent;try{await navigator.clipboard.writeText(t);document.getElementById("copy").textContent="Tersalin ✓"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("result"));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.getElementById("copy").textContent="Pilih teks lalu salin"}};
+document.getElementById("reset").onclick=()=>{renderForm();document.getElementById("copy").textContent="Salin prompt"};
+renderTools();renderForm();
+</script>
+</body></html>
