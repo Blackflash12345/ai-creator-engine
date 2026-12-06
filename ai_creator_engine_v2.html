@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="AI Creator Engine — workspace untuk menyusun prompt gambar, video, karakter, storyboard, dan storytelling AI.">
+<title>AI Creator Engine — Prompt Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f12;--panel:#171a20;--panel2:#20242c;--gold:#f6bd32;--gold2:#ffdc83;--text:#f4f5f7;--muted:#a5aab5;--line:#303540;--good:#67d6a0;--danger:#ff8585;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#332713 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(100% - 30px,1050px);margin:auto}
+header{padding:24px 0 25px;border-bottom:1px solid var(--line);background:linear-gradient(140deg,rgba(35,31,22,.9),rgba(13,15,18,.96))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:-1px;box-shadow:0 0 22px #f6bd3220}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:850}.brand h1{font-size:19px;line-height:1.2;margin:2px 0 0}.top-actions{display:flex;gap:8px}.iconbtn,.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 11px}
+.hero{padding-top:26px}.hero h2{font-size:clamp(30px,7vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 10px}.gold{color:var(--gold)}.hero p{margin:0;color:var(--muted);max-width:650px}.notice{margin-top:17px;padding:10px 12px;border:1px solid #695323;background:#2b2416;border-radius:12px;color:#f1d99f;font-size:12px}
+main{padding:22px 0 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:2px 0 0}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.tool{min-height:91px;text-align:left;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--text);transition:.18s}.tool:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tool.active{border-color:var(--gold);background:linear-gradient(145deg,#302817,#1b1b1d);box-shadow:inset 0 0 0 1px #f6bd3230}.tool .num{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:1.3px}.tool strong{display:block;font-size:13px;margin-top:5px}.tool small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.panel{background:linear-gradient(145deg,#191c22,#14171c);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:0 15px 45px #0003}.panelhead{display:flex;justify-content:space-between;align-items:start;gap:10px}.panel h3{font-size:21px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 14px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.field.full{grid-column:1/-1}label{display:block;font-weight:750;font-size:12px;margin:12px 0 6px}.required{color:var(--gold)}input,textarea,select{width:100%;padding:12px;background:#0e1014;color:var(--text);border:1px solid #3a404b;border-radius:11px;outline:none;font-size:14px}textarea{min-height:86px;resize:vertical}input::placeholder,textarea::placeholder{color:#747b88}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6bd3217}.help{font-size:11px;color:var(--muted);margin-top:4px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:850;font-size:13px}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a;flex:1}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.output{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.output.show{display:block}.outhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.outhead h4{margin:0;font-size:14px}.meta{color:var(--muted);font-size:11px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c0e12;border:1px solid #343a44;padding:14px;border-radius:12px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:520px;overflow:auto;margin:10px 0}.output-actions{display:flex;gap:8px;flex-wrap:wrap}.output-actions .btn{flex:1}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#242a32;border:1px solid #4a5360;color:#fff;padding:10px 15px;border-radius:12px;font-size:12px;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.history{margin-top:16px}.history summary{cursor:pointer;color:var(--muted);font-size:12px}.history-list{display:grid;gap:8px;margin-top:10px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#11141a;border:1px solid var(--line);border-radius:10px;font-size:12px}.history-item button{font-size:11px}.foot{color:var(--muted);text-align:center;font-size:11px;padding:25px 10px}
+@media(min-width:680px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:24px}.hero{padding-top:34px}}
+@media(max-width:430px){.wrap{width:min(100% - 22px,1050px)}.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:17px}.iconbtn{padding:8px}.panel{padding:14px}.tool{min-height:85px;padding:11px}.tool strong{font-size:12px}.top-actions .label{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand"><div class="logo">ACE</div><div><div class="eyebrow">PROMPT WORKSPACE</div><h1>AI Creator Engine</h1></div></div><div class="top-actions"><button class="iconbtn" id="exportBtn" title="Ekspor riwayat">⇩ <span class="label">Ekspor</span></button><button class="iconbtn" id="clearHistory" title="Hapus riwayat">⌫</button></div></div>
+ <div class="hero"><h2>Create smarter.<br><span class="gold">Create better.</span></h2><p>Workspace untuk menyusun prompt gambar, video, karakter 3D, storyboard, dan storytelling AI dengan struktur yang lebih terarah.</p><div class="notice">Versi 2.0 · Generator berjalan langsung di browser. Hasilnya adalah prompt terstruktur, bukan gambar/video yang dibuat oleh AI di website ini.</div></div>
+</div></header>
+<main class="wrap">
+ <div class="section-head"><div><h2>Pilih generator</h2><p>7 alat untuk workflow kreator AI</p></div><span class="meta" id="countLabel">01 / 07</span></div>
+ <nav class="tools" id="tools" aria-label="Daftar generator"></nav>
+ <section class="panel" aria-live="polite">
+  <div class="panelhead"><div><h3 id="formTitle">Image Prompt Generator</h3><p class="hint" id="formHint">Isi detail ide, lalu susun prompt siap salin.</p></div><span class="meta">ACE 2.0</span></div>
+  <form id="generatorForm"><div class="fieldgrid" id="fields"></div><div class="controls"><button class="btn primary" type="submit">✦ Generate Prompt</button><button class="btn secondary" type="button" id="resetBtn">Reset</button></div></form>
+  <div class="output" id="output"><div class="outhead"><h4>Hasil prompt</h4><span class="meta" id="wordCount"></span></div><pre class="result" id="result"></pre><div class="output-actions"><button class="btn primary" id="copyBtn" type="button">Salin prompt</button><button class="btn secondary" id="downloadBtn" type="button">Unduh .txt</button></div></div>
+  <details class="history"><summary>Riwayat prompt tersimpan di perangkat ini</summary><div class="history-list" id="historyList"></div></details>
+ </section>
+</main>
+<footer class="foot">AI Creator Engine · Version 2.0 · Dibuat untuk membantu workflow kreator AI</footer><div class="toast" id="toast" role="status"></div>
+<script>
+const configs=[
+{id:"image",name:"Image Prompt Generator",desc:"Bangun prompt gambar dengan subjek, gaya, cahaya, komposisi, dan detail kualitas.",fields:[
+["subject","Objek atau adegan","Contoh: rubah merah kecil duduk di hutan berkabut","textarea",true],
+["style","Gaya visual","Contoh: cinematic 3D animation, photorealistic, watercolor","text",true],
+["lighting","Pencahayaan","Contoh: soft golden-hour light, volumetric rays","text",false],
+["composition","Kamera dan komposisi","Contoh: medium shot, eye-level, rule of thirds","text",false],
+["environment","Latar dan suasana","Contoh: enchanted forest, morning mist","text",false],
+["details","Detail tambahan","Tekstur, ekspresi, material, palet warna...","textarea",false],
+["ratio","Rasio gambar","9:16","select",true,["9:16","1:1","16:9","4:5","3:2"]],
+["quality","Tingkat detail","High detail","select",false,["High detail","Ultra-detailed","Photorealistic detail","Stylized clean render"]]
+],make:v=>`Create a visually coherent image featuring ${v.subject}.\n\nVISUAL STYLE\n${v.style}. ${v.quality}.\n\nENVIRONMENT & MOOD\n${v.environment||"Choose a background that supports the subject without distracting from it."}\n\nLIGHTING\n${v.lighting||"Use balanced, physically plausible cinematic lighting with readable highlights and shadows."}\n\nCAMERA & COMPOSITION\n${v.composition||"Use a clear subject-focused composition with natural perspective and intentional framing."}\n\nADDITIONAL DETAILS\n${v.details||"Keep textures, anatomy, materials, and small details clean and believable."}\n\nOUTPUT\nAspect ratio ${v.ratio}. Clear focal point, strong visual hierarchy, polished finish, no unwanted text, no logo, no watermark.`},
+{id:"video",name:"Video Animation Generator",desc:"Rancang gerakan subjek dan kamera dengan kontinuitas yang jelas.",fields:[
+["subject","Subjek atau karakter","Contoh: seekor panda merah kecil di dahan","textarea",true],
+["action","Gerakan utama","Jelaskan gerakan dari awal sampai akhir","textarea",true],
+["camera","Gerakan kamera","Contoh: slow push-in, locked camera, gentle pan","text",false],
+["style","Gaya visual","Contoh: cinematic 3D, realistic lighting","text",false],
+["environment","Latar dan kondisi","Contoh: daun bergerak pelan tertiup angin","text",false],
+["duration","Durasi video","6 seconds","select",true,["5 seconds","6 seconds","8 seconds","10 seconds","15 seconds","30 seconds"]],
+["ratio","Rasio video","9:16","select",true,["9:16","16:9","1:1"]],
+["constraints","Batasan gerakan","Contoh: no cuts, no morphing, stable background","textarea",false]
+],make:v=>`Create a ${v.duration} animated video featuring ${v.subject}.\n\nACTION & TIMING\n${v.action}. Make the movement readable, continuous, and physically plausible from beginning to end.\n\nCAMERA\n${v.camera||"Use stable, intentional camera movement; avoid unnecessary shake."}\n\nVISUAL DIRECTION\n${v.style||"Maintain a polished cinematic visual style."}\n\nENVIRONMENT\n${v.environment||"Keep the environment coherent and avoid distracting background changes."}\n\nCONTINUITY & CONSTRAINTS\nPreserve subject identity, silhouette, proportions, colors, clothing, and key details in every frame. Maintain consistent lighting and spatial relationships. ${v.constraints||"No morphing, flicker, duplicate subjects, extra limbs, abrupt cuts, or unintended scene changes."}\n\nOUTPUT\nDuration: ${v.duration}. Aspect ratio: ${v.ratio}. No captions, logos, or watermark unless explicitly requested.`},
+{id:"character",name:"3D Character Generator",desc:"Buat lembar desain karakter dengan identitas, anatomi, material, dan render.",fields:[
+["identity","Nama dan konsep karakter","Contoh: NIX, peri ngengat mekanik","text",true],
+["appearance","Ciri fisik dan pakaian","Warna, bentuk wajah, tubuh, pakaian, aksesori...","textarea",true],
+["personality","Kepribadian dan ekspresi","Contoh: penasaran, berani, ramah","text",false],
+["style","Gaya render","High-quality stylized 3D animated film","text",false],
+["pose","Pose dan tampilan","Full-body neutral standing pose","text",false],
+["background","Latar","Plain neutral studio background","text",false],
+["ratio","Rasio gambar","1:1","select",false,["1:1","9:16","16:9","4:5"]]
+],make:v=>`Design an original 3D character: ${v.identity}.\n\nCHARACTER APPEARANCE\n${v.appearance}.\n\nPERSONALITY & EXPRESSION\n${v.personality||"Give the character a readable personality expressed through posture and facial expression."}\n\nPOSE & PRESENTATION\n${v.pose||"Show a complete full-body view with a clear silhouette and visible outfit details."}\n\nMATERIALS & RENDER STYLE\n${v.style||"High-quality 3D character render with refined materials, clean geometry, and appealing proportions."}\n\nBACKGROUND\n${v.background||"Use a simple studio background that keeps attention on the character."}\n\nDESIGN REQUIREMENTS\nReadable silhouette, coherent anatomy, consistent scale, carefully defined materials, appealing color harmony. Avoid cropped limbs, visual clutter, text, and watermark. Aspect ratio ${v.ratio}.`},
+{id:"consistency",name:"Character Consistency Generator",desc:"Kunci ciri karakter agar tetap sama ketika berpindah adegan.",fields:[
+["character","Deskripsi karakter tetap","Tuliskan wajah, rambut, warna, pakaian, aksesori, proporsi...","textarea",true],
+["scene","Adegan saat ini","Contoh: berjalan di taman sekolah saat pagi","textarea",true],
+["action","Aksi karakter","Contoh: berjalan sambil melambaikan tangan","textarea",true],
+["camera","Kamera","Medium shot, eye-level","text",false],
+["emotion","Ekspresi atau emosi","Contoh: senang dan percaya diri","text",false],
+["ratio","Rasio","9:16","select",false,["9:16","1:1","16:9","4:5"]]
+],make:v=>`CHARACTER REFERENCE LOCK\nUse the following character description as the fixed source of truth: ${v.character}.\nDo not reinterpret or redesign the character.\n\nSCENE\n${v.scene}.\n\nACTION\n${v.action}.\n\nEXPRESSION\n${v.emotion||"Use an expression appropriate to the action while retaining the character's recognizable facial features."}\n\nCAMERA\n${v.camera||"Choose framing that clearly shows the action and important identity features."}\n\nIDENTITY PRESERVATION RULES\nKeep the exact same face, eye shape and color, hairstyle, skin/fur color, body proportions, outfit, accessories, and distinctive marks. Only pose, expression, and scene may change as requested. Maintain consistent age, scale, and art style. Do not add, remove, replace, or mutate defining features.\n\nOUTPUT\nAspect ratio ${v.ratio}. Clear subject, coherent anatomy, no unwanted text or watermark.`},
+{id:"storyboard",name:"Storyboard Generator",desc:"Ubah ide menjadi rangkaian shot yang logis dan siap diproduksi.",fields:[
+["idea","Ide cerita atau konsep","Contoh: petualangan anak menemukan kebun ajaib","textarea",true],
+["characters","Karakter utama","Nama dan deskripsi singkat karakter","textarea",false],
+["genre","Genre","Adventure","select",false,["Adventure","Comedy","Drama","Educational","Fantasy","Documentary","Inspirational","Horror"]],
+["scenes","Jumlah adegan","6","select",true,["3","4","5","6","8","10","12"]],
+["duration","Durasi tiap adegan","5 seconds","select",false,["3 seconds","5 seconds","6 seconds","8 seconds","10 seconds"]],
+["ratio","Rasio video","9:16","select",false,["9:16","16:9","1:1"]],
+["mood","Suasana visual","Warm, magical, family-friendly","text",false]
+],make:v=>`Create a production-ready ${v.genre.toLowerCase()} storyboard based on this concept: ${v.idea}.\n\nMAIN CHARACTERS\n${v.characters||"Define only the characters required by the story and keep their designs consistent."}\n\nGLOBAL VISUAL MOOD\n${v.mood||"Maintain a coherent visual mood and color palette across all shots."}\n\nFORMAT\nCreate exactly ${v.scenes} scenes. Each scene lasts approximately ${v.duration}. Aspect ratio: ${v.ratio}.\n\nFOR EACH SCENE PROVIDE\n1. Scene number and short title\n2. Visual description and location\n3. Character action and emotion\n4. Camera framing and movement\n5. Lighting, color, and atmosphere\n6. Continuity note linking to the next scene\n\nSTORY RULES\nUse a clear beginning, development, and ending. Ensure cause-and-effect continuity, avoid repeated shots, keep actions achievable for AI video generation, and preserve character identity, props, geography, and time of day unless the story explicitly changes them.`},
+{id:"story",name:"Drama Storytelling Generator",desc:"Susun cerita orisinal dengan hook, konflik, klimaks, dan penutup.",fields:[
+["topic","Topik atau premis cerita","Masukkan tema utama cerita","textarea",true],
+["audience","Target penonton","Contoh: keluarga, remaja, penonton umum","text",false],
+["tone","Nuansa cerita","Emosional dan inspiratif","select",false,["Emosional","Inspiratif","Misterius","Lucu","Menegangkan","Hangat dan menyentuh","Petualangan"]],
+["duration","Durasi narasi","60 seconds","select",true,["30 seconds","60 seconds","90 seconds","2 minutes","3 minutes","5 minutes"]],
+["ending","Jenis penutup","Contoh: twist yang masuk akal dan berkesan","text",false],
+["format","Format keluaran","Voice-over script","select",false,["Voice-over script","Story outline","Scene-by-scene story","Short film script"]]
+],make:v=>`Write an original ${v.format.toLowerCase()} based on this premise: ${v.topic}.\n\nAUDIENCE\n${v.audience||"General audience; keep the language accessible and appropriate to the subject."}\n\nTONE\n${v.tone}.\n\nTARGET LENGTH\n${v.duration}. Aim for a pace suitable for spoken narration; do not pad with repetitive lines.\n\nSTORY STRUCTURE\nOpen with a compelling hook. Establish the main character and their goal. Introduce a clear conflict or emotional stake. Build tension through meaningful events. Deliver a satisfying climax and resolution.\n\nENDING DIRECTION\n${v.ending||"End with a memorable emotional or thematic payoff that feels earned."}\n\nQUALITY RULES\nUse natural, vivid language and concrete details. Keep character motivations consistent, avoid clichés where possible, and make every scene advance the story. Create original wording; do not imitate a living author's style or use copyrighted dialogue.`},
+{id:"talking",name:"Talking Head Generator",desc:"Siapkan arahan presenter, penyampaian, kamera, dan sinkronisasi dialog.",fields:[
+["speaker","Deskripsi pembicara","Contoh: presenter dewasa memakai kemeja biru","textarea",true],
+["script","Naskah yang diucapkan","Tempel dialog lengkap di sini","textarea",true],
+["voice","Gaya penyampaian","Ramah, jelas, informatif","text",false],
+["camera","Kamera dan framing","Medium close-up, eye-level, locked camera","text",false],
+["background","Latar","Studio sederhana dengan pencahayaan lembut","text",false],
+["language","Bahasa dialog","Indonesian","select",false,["Indonesian","English","Bilingual Indonesian-English"]],
+["ratio","Rasio video","9:16","select",false,["9:16","16:9","1:1"]]
+],make:v=>`Create a natural talking-head video featuring ${v.speaker}.\n\nEXACT SPOKEN SCRIPT\n"${v.script}"\nSpeak the supplied script exactly. Do not paraphrase, omit, repeat, or invent dialogue.\n\nDELIVERY\n${v.voice||"Speak clearly with natural pacing, appropriate emphasis, and a conversational tone."} Language: ${v.language}.\n\nCAMERA\n${v.camera||"Use stable eye-level framing with the speaker clearly visible."}\n\nBACKGROUND & LIGHTING\n${v.background||"Use a clean, uncluttered background and soft, flattering, realistic lighting."}\n\nPERFORMANCE & SYNC\nAccurate lip synchronization to the exact spoken words. Natural blinking, subtle head movement, believable facial expressions, consistent voice and appearance. Keep the camera stable and avoid exaggerated gestures.\n\nOUTPUT\nAspect ratio ${v.ratio}. No extra dialogue, subtitles, logos, or watermark unless requested.`}
+];
+let active=0,lastPrompt="";
+const $=id=>document.getElementById(id);
+const tools=$("tools"),fields=$("fields");
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2200)}
+function renderTools(){tools.innerHTML="";configs.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="tool"+(i===active?" active":"");b.setAttribute("aria-pressed",i===active?"true":"false");b.innerHTML=`<span class="num">GENERATOR ${String(i+1).padStart(2,"0")}</span><strong>${c.name}</strong><small>${c.desc}</small>`;b.addEventListener("click",()=>{active=i;renderTools();renderForm();$("countLabel").textContent=String(i+1).padStart(2,"0")+" / 07"});tools.appendChild(b)})}
+function renderForm(){const c=configs[active];$("formTitle").textContent=c.name;$("formHint").textContent=c.desc;fields.innerHTML="";$("output").classList.remove("show");lastPrompt="";
+c.fields.forEach(([id,label,placeholder,type,required,options])=>{const box=document.createElement("div");box.className="field"+(type==="textarea"?" full":"");const lab=document.createElement("label");lab.htmlFor="f_"+id;lab.textContent=label+(required?" *":"");if(required)lab.classList.add("required");let el;
+if(type==="select"){el=document.createElement("select");options.forEach(opt=>{const o=document.createElement("option");o.value=opt;o.textContent=opt;el.appendChild(o)});if(options.includes(placeholder))el.value=placeholder}
+else{el=document.createElement(type==="textarea"?"textarea":"input");el.type="text";el.placeholder=placeholder}
+el.id="f_"+id;el.name=id;el.dataset.label=label;if(required)el.required=true;box.append(lab,el);fields.appendChild(box)})}
+function values(){const v={};for(const [id] of configs[active].fields){const el=$("f_"+id);v[id]=el.value.trim()}return v}
+$("generatorForm").addEventListener("submit",e=>{e.preventDefault();const v=values();const missing=configs[active].fields.filter(f=>f[4]&&!v[f[0]]);if(missing.length){toast("Lengkapi kolom wajib: "+missing.map(x=>x[1]).join(", "));$("f_"+missing[0][0]).focus();return}lastPrompt=configs[active].make(v);$("result").textContent=lastPrompt;$("wordCount").textContent=lastPrompt.trim().split(/\s+/).length+" kata · "+lastPrompt.length+" karakter";$("output").classList.add("show");saveHistory(configs[active].name,lastPrompt);$("output").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("resetBtn").addEventListener("click",()=>{renderForm();toast("Formulir direset")});
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(!ok)throw new Error("copy failed");return true}
+$("copyBtn").addEventListener("click",async()=>{try{await copyText(lastPrompt);$("copyBtn").textContent="Tersalin ✓";toast("Prompt berhasil disalin");setTimeout(()=>$("copyBtn").textContent="Salin prompt",1800)}catch(e){toast("Gagal menyalin. Pilih teks prompt lalu salin manual.")}});
+$("downloadBtn").addEventListener("click",()=>{if(!lastPrompt)return;const blob=new Blob([lastPrompt],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ai-creator-engine-prompt.txt";a.click();URL.revokeObjectURL(url)});
+function getHistory(){try{return JSON.parse(localStorage.getItem("ace_history")||"[]")}catch(e){return []}}
+function saveHistory(name,prompt){const h=getHistory();h.unshift({name,prompt,date:new Date().toLocaleString("id-ID")});localStorage.setItem("ace_history",JSON.stringify(h.slice(0,12)));renderHistory()}
+function renderHistory(){const list=$("historyList"),h=getHistory();list.innerHTML="";if(!h.length){list.textContent="Belum ada prompt tersimpan.";return}h.forEach((item,i)=>{const row=document.createElement("div");row.className="history-item";const span=document.createElement("span");span.textContent=item.name+" · "+item.date;const b=document.createElement("button");b.className="smallbtn";b.type="button";b.textContent="Salin";b.addEventListener("click",async()=>{try{await copyText(item.prompt);toast("Prompt riwayat disalin")}catch(e){toast("Tidak dapat menyalin")}});row.append(span,b);list.appendChild(row)})}
+$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(getHistory(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ace-prompt-history.json";a.click();URL.revokeObjectURL(url);toast("Riwayat diekspor")});
+$("clearHistory").addEventListener("click",()=>{if(confirm("Hapus seluruh riwayat prompt di perangkat ini?")){localStorage.removeItem("ace_history");renderHistory();toast("Riwayat dihapus")}});
+renderTools();renderForm();renderHistory();
+</script>
+</body></html>
